@@ -1,4 +1,4 @@
- FAQ
+# FAQ
 I'll add some more questions here, but here are some I can answer as of right now...
 
 **Why is this in a zip file, not a bin file?**
