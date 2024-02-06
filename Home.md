@@ -1,3 +1,3 @@
-Welcome to the minigotchi wiki!
+# Welcome to the minigotchi wiki!
 
 This is a wiki to provide basic information about how the minigotchi works. I will continue to update this through development, as having all the info in the README.md makes things a bit too unorganized...
