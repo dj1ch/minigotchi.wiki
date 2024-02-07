@@ -1,6 +1,6 @@
 # How the Minigotchi works
 
-The minigotchi relies on the IDE/serial shell for communication through logs. A Web UI on a self-created AP will be present and will allow logs to be shown if the device is not actively connected to your computer. It will listen for activity on a certain access point in promiscuous mode(AKA monitor mode), and will send serialized JSON data frames(essentially *pwnagotchi*-like packets/frames) to that network, while at the same time scanning for a pwnagotchi on that network.. It will also search for more access points and deauth them. This will all occur in one big loop, although unlike the pwnagotchi the amount of times it goes through this loop will not be recorded due to memory. 
+It’s not your ideal deauthorize hacking tool, rather something far more complex. It’s best run with a pwnagotchi alongside it. The minigotchi relies on the IDE/serial shell for communication through logs. A Web UI on a self-created AP will be present and will allow logs to be shown if the device is not actively connected to your computer. It will listen for activity on a certain access point in promiscuous mode(AKA monitor mode), and will send serialized JSON data frames(essentially *pwnagotchi*-like packets/frames) to that network, while at the same time scanning for a pwnagotchi on that network.. It will also search for more access points and deauth them. This will all occur in one big loop, although unlike the pwnagotchi the amount of times it goes through this loop will not be recorded due to memory. 
 
 ### The "Loop"
 
