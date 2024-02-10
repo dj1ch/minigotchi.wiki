@@ -7,15 +7,15 @@ Long story short you will not be able to customize it after first boot. It's gon
 
 **Will there be flipper zero support?**
 
-Maybe. I will need to test on the esp32, which at the moment I currently do not have. 
+Maybe. I will need to test on the ESP32, which at the moment I currently do not have. 
 
 **How long until the next release?**
 
 Probably a couple weeks at the most. I gotta finish up/fix a bunch of things, but feel free to check out this [project](https://github.com/orgs/Pwnagotchi-Unofficial/projects/4) to see my progress towards our goals.
 
-**Why the esp8266, why not the esp32?**
+**Why the ESP8266, why not the ESP32?**
 
-Do one thing and do it right. I don't want to spend too much on a development board, and the *LOLIN D1 Mini* is small and effective, not having to pull much power, all at a cheaper price. I don't want it to be too big, the *minigotchi* is called *mini* for a reason. There aren't a lot of projects out there for this board anyway, the esp32 has a lot of different projects surrounding that board, which means this will project won't be as relevant to anyone. Do we even need bluetooth, when we have raw WiFi frames being sent to access points? I guess not right? 
+Do one thing and do it right. I don't want to spend too much on a development board, and the *LOLIN D1 Mini* is small and effective, not having to pull much power, all at a cheaper price. I don't want it to be too big, the *minigotchi* is called *mini* for a reason. There aren't a lot of projects out there for this board anyway, the ESP32 has a lot of different projects surrounding that board, which means this will project won't be as relevant to anyone. Do we even need bluetooth, when we have raw WiFi frames being sent to access points? I guess not right? 
 
 **What's your motivation behind this project?**
 
