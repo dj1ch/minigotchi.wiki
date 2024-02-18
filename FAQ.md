@@ -7,7 +7,7 @@ Long story short you will not be able to customize it after first boot. It's gon
 
 ### Will there be flipper zero support?
 
-Maybe. I will need to test on the ESP32, which at the moment I currently do not have. 
+Yes, support should come in the new release.
 
 ### How long until the next release?
 
