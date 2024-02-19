@@ -5,7 +5,15 @@ Hardware is [here](https://www.amazon.com/QCCAN-Internet-ESP8266-Compatible-Micr
 Keep in mind it comes with two of them. It's best to keep one extra in case a board gets burnt out and/or lost. I don't think I can find a singular one. I believe this is a clone, so be sure to set this as the clone in the Arduino IDE board manager. 
 
 ### Flipper Zero Support
-Coming soon...
+
+It's 100% possible. We need to do the following:
+
+- Solder pins to the D1 Mini ESP8266.
+- We need to get this [adapter](https://www.tindie.com/products/justcallmekoko/flipper-zero-esp32-wemos-d1-mini-adapter/).
+- Attach Minigotchi to the adapter then attach this all to the Flipper Zero.
+- Read output from there with the USB to Serial bridge, make sure `5V on GPIO` is turned off.
+
+![docs](https://archbee.imgix.net/3StCFqarJkJQZV-7N79yY/SnlXP2zIsJppwcA-JvIlx_monosnap-miro-2023-10-16-12-16-56.jpg)
 
 ### Pico Support
 
