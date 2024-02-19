@@ -17,4 +17,4 @@ It's 100% possible. We need to do the following:
 
 ### Pico Support
 
-We have dropped support for the pico, as it turns out, the ESP8266 is a microcontroller itself(Though I can make progress for this in the future. For now, I am sticking with the ESP8266).
+We have dropped support for the pico, as it turns out, the ESP8266 is a microcontroller itself. ESP8266's are far more reliable for something such as this. I can make progress in the future for the Pico, but for now I will stick to the ESP8266. Please do not complain to me that there is no support for it, it's merely your problem that I don't want to support that microcontroller.
