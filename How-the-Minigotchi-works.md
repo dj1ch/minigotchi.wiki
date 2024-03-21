@@ -10,20 +10,18 @@ This is the code that controls the cycle that the minigotchi goes through. I rem
 
 ```cpp
 void loop() {
-    channelHandler.cycleChannels();
-    pwnagotchi.detectAndHandle();
-    delay(5000); 
+    channel.cycle();
+    delay(5000);
+
+    pwnagotchi.detect();
+    delay(5000);
+
+    packet.advertise(); 
+    delay(5000);
 
     raw.stop();
-
-    packetSender.spamJson(); 
+    deauth.deauth();
     delay(5000);
-
-    deauthAttack.selectAP();
-    deauthAttack.startDeauth();
-    delay(5000);
-
-    raw.start();
 }
 ```
 
