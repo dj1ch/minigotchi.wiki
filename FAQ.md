@@ -11,28 +11,32 @@ Yes!
 
 ### How long until the next release?
 
-Probably be a couple of weeks at the most. Most of the time "testing" is spent waiting for the minigotchi to detect our pwnagotchi or the other way around, but feel free to check out this [project](https://github.com/orgs/Pwnagotchi-Unofficial/projects/4) to see my progress towards our goals.
+It may be a couple of weeks at the most. Most of the time "testing" is spent waiting for the minigotchi to detect our pwnagotchi or the other way around, but feel free to check out this [project](https://github.com/orgs/Pwnagotchi-Unofficial/projects/4) to see my progress towards our goals.
 
 ### Why the ESP8266, why not the ESP32?
 
-Do one thing and do it right. I don't want to spend too much on a development board, and the *LOLIN D1 Mini* is small and effective, not having to pull much power, all at a cheaper price. I don't want it to be too big, the *minigotchi* is called *mini* for a reason. There aren't a lot of projects out there for this board anyway, the ESP32 has a lot of different projects surrounding that board, which means this project won't be as relevant to anyone. Do we even need bluetooth, when we have raw WiFi frames being sent to access points? I guess not right? 
+Do one thing and do it right. I don't want to spend too much on a development board, and the *LOLIN D1 Mini* is small and effective, not having to pull much power, all at a cheaper price. I don't want it to be too big, the *minigotchi* is called *mini* for a reason. There aren't a lot of projects out there for this board anyway, the ESP32 has a lot of different projects surrounding that board, which means this project won't be as relevant to anyone. Do we even need Bluetooth, when we have raw WiFi frames being sent to access points? I guess not right? 
+
+### If you're not using the ESP32, will there be support for one?
+
+Maybe...? It's all about testing on other boards, assuming that Arduino already supports them. 
 
 ### What's your motivation behind this project?
 
-I'm sure I have said this, but there aren't a lot of pwnagotchis. A major feature with them is having the ability to make friends. I don't want my pwnagotchi to sit bored at home while I am at school, so it would be nice to have something keep it company. 
+I'm sure I have said this, but there aren't a lot of pwnagotchis. A major feature of them is having the ability to make friends. I don't want my pwnagotchi to sit bored at home while I am at school, so it would be nice to have something to keep it company. 
 
 ### Help, there's an error! How do I fix it?
 
-Get the output and paste it in an [issue](https://github.com/Pwnagotchi-Unofficial/minigotchi/issues), usually the output can tell you what the problem is. Be sure to ask [google](https://google.com) beforehand, I don't want clueless people asking dumb questions which can be solved with a google search. 
+Get the output and paste it in an [issue](https://github.com/Pwnagotchi-Unofficial/minigotchi/issues), usually the output can tell you what the problem is. Be sure to ask [google](https://google.com) beforehand, I don't want clueless people asking dumb questions that can be solved with a Google search. 
 
 ### The board stopped working! The light will not turn on with my current power supply!
 
-Congragulations, you have burnt the board! Most likely you gave a really high voltage to the board and that caused it to fail. I'm pretty sure it is supposed to run at 3.3 volts. Feel free to get more info with the documention [here](https://www.wemos.cc/en/latest/d1/d1_mini.html).
+Congratulations, you have burnt the board! Most likely you gave a high voltage to the board and that caused it to fail. It is supposed to run at 3.3 volts. Feel free to get more info with the documentation [here](https://www.wemos.cc/en/latest/d1/d1_mini.html).
 
-### Is the project really working right now?
+### Is the project working right now?
 
 So far so good. Please let me know if there are any issues. 
 
 ### Is this project dead?
 
-Nope. Never will be unless I publicly declare it and I let the organization take it over. Most likely my friend [@rai68](https://github.com/rai68) will take it over. 
+Nope. Never will be unless I publicly declare it and let the organization take it over. Most likely my friend [@rai68](https://github.com/rai68) will take it over. 
