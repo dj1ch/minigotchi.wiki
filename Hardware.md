@@ -15,6 +15,8 @@ It's 100% possible. We need to do the following:
 
 ![docs](https://archbee.imgix.net/3StCFqarJkJQZV-7N79yY/SnlXP2zIsJppwcA-JvIlx_monosnap-miro-2023-10-16-12-16-56.jpg)
 
+This assumes that the minigotchi is wired correctly to the Flipper Zero. UART baud rate may need to be set manually.
+
 ### Pico Support
 
-We have dropped support for the pico, as it turns out, the ESP8266 is a microcontroller itself. ESP8266's are far more reliable for something such as this. I can make progress in the future for the Pico, but for now I will stick to the ESP8266. Please do not complain to me that there is no support for it, it's merely your problem that I don't want to support that microcontroller.
+We have dropped support for the pico, as it turns out, the ESP8266 is a microcontroller itself. ESP8266's are far more reliable for something such as this. I can make progress in the future for the Pico, but for now, I will stick to the ESP8266. Please do not complain to me that there is no support for it, it's merely your problem that I don't want to support that microcontroller.
