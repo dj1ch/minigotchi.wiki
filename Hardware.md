@@ -20,3 +20,7 @@ This assumes that the minigotchi is wired correctly to the Flipper Zero. UART ba
 ### Pico Support
 
 We have dropped support for the pico, as it turns out, the ESP8266 is a microcontroller itself. ESP8266's are far more reliable for something such as this. I can make progress in the future for the Pico, but for now, I will stick to the ESP8266. Please do not complain to me that there is no support for it, it's merely your problem that I don't want to support that microcontroller.
+
+### ESP32 Support
+
+As some of the libraries/APIs for the ESP8266 are not compatible with the ESP32, we may need to make a separate fork for this. As I attempt to figure this out, please feel free to send me the ESP32 boards you want me to test on.  
