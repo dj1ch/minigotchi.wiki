@@ -4,22 +4,47 @@ It’s not your ideal deauthing hacking tool, but rather something far more comp
 
 I wanted to emphasize that this device isn't any sort of jammer, this is just a different kind of device and I do not want it to be promoted as such. If you plan on using such a device, this is not the project you should be using. Although jamming and deauthing are considered DOS(denial-of-service) attacks, jamming occurs on a different radio frequency than what WiFi and Bluetooth operate on.
 
+### The "Setup"
+This is essentially when we initialize the whitelist, channels, etc. We only run this once, most of what is done is relating to configuration.
+
+```cpp
+void setup() {
+    // startup 
+    Serial.begin(config.baud);
+    minigotchi.start();
+
+    // whitelist
+    deauth.list();
+
+    // channel we listen on
+    raw.init(config.bssid, config.channel);
+    raw.start();
+
+    // printing board info then finishing up startup process
+    minigotchi.info();
+    minigotchi.finish();
+}
+```
+
 ### The "Loop"
 
 This is the code that controls the cycle that the minigotchi goes through. I removed the comments I added to show the pure code for the loop function. The thing is with Arduino it has a `loop` function and a `setup` function. The loop functions repeats the set lines of code in that function over and over, while the `setup` function only runs the set of code once.
 
 ```cpp
 void loop() {
+    // channel cycling 
     frame.stop();
     channel.cycle();
     frame.start();
     delay(5000);
 
+    // pwnagotchi detection
     frame.stop();
     pwnagotchi.detect();
     frame.start();
     delay(5000);
-
+    
+    // deauthing an AP
     frame.stop();
     deauth.deauth();
     frame.start();
