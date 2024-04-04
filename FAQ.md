@@ -19,7 +19,7 @@ Do one thing and do it right. I don't want to spend too much on a development bo
 
 ### If you're not using the ESP32, will there be support for one?
 
-Maybe...? It's all about testing on other boards, assuming that Arduino already supports them. 
+Yes, as soon as I get out a `2.1.0-beta` I will build a fork for the ESP32.
 
 ### What's your motivation behind this project?
 
@@ -27,7 +27,7 @@ I'm sure I have said this, but there aren't a lot of pwnagotchis. A major featur
 
 ### Help, there's an error! How do I fix it?
 
-Get the output and paste it in an [issue](https://github.com/Pwnagotchi-Unofficial/minigotchi/issues), usually the output can tell you what the problem is. Be sure to ask [google](https://google.com) beforehand, I don't want clueless people asking dumb questions that can be solved with a Google search. 
+Get the output and paste it into an [issue](https://github.com/Pwnagotchi-Unofficial/minigotchi/issues), usually the output can tell you what the problem is. Be sure to ask [google](https://google.com) beforehand, I don't want clueless people asking dumb questions that can be solved with a Google search. 
 
 ### The board stopped working! The light will not turn on with my current power supply!
 
