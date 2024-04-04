@@ -1,8 +1,8 @@
 # How the Minigotchi works
 
-It’s not your ideal deauthing hacking tool, rather something far more complex. It’s best run with a pwnagotchi alongside it. The minigotchi relies on the IDE/serial shell for communication through logs. It will listen for activity on a certain access point in promiscuous mode(AKA monitor mode), and will send serialized JSON data frames(essentially *pwnagotchi*-like packets/frames) to that network, while at the same time scanning for a pwnagotchi on that network... It will also search for more access points and deauth them. This will all occur in one big loop, although unlike the pwnagotchi the amount of times it goes through this loop will not be recorded due to memory. 
+It’s not your ideal deauthing hacking tool, but rather something far more complex. It’s best to run with a pwnagotchi alongside it. The minigotchi relies on the UART output through a serial shell. It will listen for activity on a certain access point in promiscuous mode(AKA monitor mode), then at times disconnect to deauth another access point. If any *pwnagotchi* beacon frames are detected, it will attempt to tell you the statistics of the pwnagotchi by attempting to get stats from the beacon frame. In between each of these actions is when the minigotchi sends its own replicated beacon frames. This will all occur in one big loop, although unlike the pwnagotchi the number of times it goes through this loop will not be recorded due to memory. 
 
-I just wanted to emphasize that this device isn't any sort of jammer, this is just a different kind of device and I do not want it to be promoted as such. If you plan on using such a device, this is not the project you should be using. 
+I wanted to emphasize that this device isn't any sort of jammer, this is just a different kind of device and I do not want it to be promoted as such. If you plan on using such a device, this is not the project you should be using. Although jamming and deauthing are considered DOS(denial-of-service) attacks, jamming occurs on a different radio frequency than what WiFi and Bluetooth operate on.
 
 ### The "Loop"
 
@@ -10,19 +10,21 @@ This is the code that controls the cycle that the minigotchi goes through. I rem
 
 ```cpp
 void loop() {
+    frame.stop();
     channel.cycle();
+    frame.start();
     delay(5000);
 
+    frame.stop();
     pwnagotchi.detect();
+    frame.start();
     delay(5000);
 
-    packet.advertise(); 
-    delay(5000);
-
-    raw.stop();
+    frame.stop();
     deauth.deauth();
+    frame.start();
     delay(5000);
 }
 ```
 
-Ideally, we add our networks to the whitelist in the `setup` function so we don't need to keep setting it over and over. The only things that should exist in the `loop` function is the tasks to be done by the minigotchi over and over. 
+Ideally, we add our networks to the whitelist in the `setup` function so we don't need to keep setting it over and over. The only things that should exist in the `loop` function are the tasks to be done by the minigotchi over and over. 
