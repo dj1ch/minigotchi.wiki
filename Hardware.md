@@ -4,6 +4,10 @@
 
 Keep in mind it comes with two of them. It's best to keep one extra in case a board gets burnt out and/or lost. I don't think I can find a singular one. I believe this is a clone, so be sure to set this as the clone in the Arduino IDE board manager. 
 
+### ESP32 Support
+
+Use this [fork](https://github.com/Pwnagotchi-Unofficial/minigotchi-ESP32)
+
 ### Flipper Zero Support
 
 It's 100% possible. We need to do the following:
@@ -20,7 +24,3 @@ This assumes that the minigotchi is wired correctly to the Flipper Zero. UART ba
 ### Pico Support
 
 We have dropped support for the pico, as it turns out, the ESP8266 is a microcontroller itself. ESP8266's are far more reliable for something such as this. I can make progress in the future for the Pico, but for now, I will stick to the ESP8266. Please do not complain to me that there is no support for it, it's merely your problem that I don't want to support that microcontroller.
-
-### ESP32 Support
-
-As some of the libraries/APIs for the ESP8266 are not compatible with the ESP32, we may need to make a separate fork for this. As I attempt to figure this out, please feel free to send me the ESP32 boards you want me to test on.  
