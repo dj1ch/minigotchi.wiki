@@ -11,6 +11,6 @@ You can contact me through:
 
 The last thing I want for this project is for it to die suddenly, and for the creator to disappear and not be able to help people trying to build it, and running into issues. This is a very similar issue with what happened to the Pwnagotchi Project, and the main developer pretty much abandoned the community, which is not good for a very popular project. 
 
-Discord status: 
+**Discord status:** 
 
 [![Discord Presence](https://lanyard.cnrad.dev/api/871252436038320209)](https://discord.com/users/871252436038320209)
