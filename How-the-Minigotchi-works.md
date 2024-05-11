@@ -5,26 +5,49 @@ It’s not your ideal deauthing hacking tool, but rather something far more comp
 I wanted to emphasize that this device isn't any sort of jammer, this is just a different kind of device and I do not want it to be promoted as such. If you plan on using such a device, this is not the project you should be using. Although jamming and deauthing are considered DOS(denial-of-service) attacks, jamming occurs on a different radio frequency than what WiFi and Bluetooth operate on.
 
 ### The "Setup"
-This is essentially when we initialize the whitelist, channels, etc. We only run this once, most of what is done is relating to configuration.
+This is essentially when we initialize the whitelist, channels, etc. We only run this once, most of what is done is related to configuration.
 
 ```cpp
 void setup() {
-    // startup 
     Serial.begin(config.baud);
-    minigotchi.start();
-
-    // whitelist
-    deauth.list();
-
-    // channel we listen on
-    raw.init(config.bssid, config.channel);
-    raw.start();
-
-    // printing board info then finishing up startup process
-    minigotchi.info();
-    minigotchi.finish();
+    minigotchi.boot();
 }
 ```
+
+The `Minigotchi` class handles the bootup(in the object `Minigotchi::boot()`)
+
+```cpp
+void Minigotchi::boot() {
+    Display::startScreen();
+    Serial.println(" ");
+    Serial.println("(^-^) Hi, I'm Minigotchi, your pwnagotchi's best friend!");
+    Display::cleanDisplayFace("(^-^)");
+    Display::attachSmallText("Hi,       I'm Minigotchi");
+    Serial.println(" ");
+    Serial.println("('-') You can edit my configuration parameters in config.cpp!");
+    Serial.println(" ");
+    delay(2500);
+    Display::cleanDisplayFace("('-')");
+    Display::attachSmallText("Edit my config.cpp!");
+    delay(2500);
+    Serial.println("(>-<) Starting now...");
+    Serial.println(" ");
+    Display::cleanDisplayFace("(>-<)");
+    Display::attachSmallText("Starting  now");
+    delay(1000);
+    Serial.println("################################################");
+    Serial.println("#                BOOTUP PROCESS                #");
+    Serial.println("################################################");
+    Serial.println(" ");
+    Frame::start();
+    Deauth::list();
+    Channel::init(Config::channel);
+    Minigotchi::info();
+    Minigotchi::finish();
+}
+```
+
+We do a lot of initialization, which includes starting the screen, configuring the whitelist, printing machine info, etc.
 
 ### The "Loop"
 
@@ -32,24 +55,39 @@ This is the code that controls the cycle that the minigotchi goes through. I rem
 
 ```cpp
 void loop() {
-    // channel cycling 
-    frame.stop();
-    channel.cycle();
-    frame.start();
+    minigotchi.cycle();
     delay(5000);
 
-    // pwnagotchi detection
-    frame.stop();
-    pwnagotchi.detect();
-    frame.start();
+    minigotchi.detect();
     delay(5000);
-    
-    // deauthing an AP
-    frame.stop();
-    deauth.deauth();
-    frame.start();
+
+    minigotchi.deauth();
     delay(5000);
 }
 ```
 
-Ideally, we add our networks to the whitelist in the `setup` function so we don't need to keep setting it over and over. The only things that should exist in the `loop` function are the tasks to be done by the minigotchi over and over. 
+The `Minigotchi` class handles it as so:
+
+```cpp
+void Minigotchi::cycle() {
+    Frame::stop();
+    Channel::cycle();
+    Frame::start();
+}
+
+void Minigotchi::detect() {
+    Frame::stop();
+    Pwnagotchi::detect();
+    Frame::start();
+}
+
+void Minigotchi::deauth() {
+    Frame::stop();
+    Deauth::deauth();
+    Frame::start();
+}
+```
+
+We use `Frame::start()` and `Frame::stop()` to send Minigotchi advertisements/beacon frames to try to attract the attention of a Pwnagotchi. 
+
+Ideally, we add our networks to the whitelist in the `boot` function so we don't need to keep setting it over and over. The only things that should exist in the `loop` function are the tasks to be done by the minigotchi over and over.
