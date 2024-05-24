@@ -82,6 +82,12 @@ void Minigotchi::detect() {
 void Minigotchi::deauth() {
     Deauth::deauth();
 }
-``
+
+void Minigotchi::advertise() {
+    Frame::advertise();
+}
+```
+
+I could probably use inheritance, but I may need to use additional functions to modify it.
 
 Ideally, we add our networks to the whitelist in the `boot` function so we don't need to keep setting it over and over. The only things that should exist in the `loop` function are the tasks to be done by the minigotchi over and over.
