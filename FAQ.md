@@ -39,4 +39,4 @@ So far so good. Please let me know if there are any issues.
 
 ### Is this project dead?
 
-Nope. Never will be unless I publicly declare it and let the organization take it over. Most likely my friend [@rai68](https://github.com/rai68) will take it over. 
+Kind of...? As much as I want to keep making changes, the ESP32 fork needs more attention as mostly everything is finalized. I will make patches to this repository, however. I will still make new releases.
