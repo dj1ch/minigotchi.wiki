@@ -26,20 +26,19 @@ void Minigotchi::boot() {
     Serial.println(" ");
     Serial.println("('-') You can edit my configuration parameters in config.cpp!");
     Serial.println(" ");
-    delay(2500);
+    delay(250);
     Display::cleanDisplayFace("('-')");
     Display::attachSmallText("Edit my config.cpp!");
-    delay(2500);
+    delay(250);
     Serial.println("(>-<) Starting now...");
     Serial.println(" ");
     Display::cleanDisplayFace("(>-<)");
     Display::attachSmallText("Starting  now");
-    delay(1000);
+    delay(250);
     Serial.println("################################################");
     Serial.println("#                BOOTUP PROCESS                #");
     Serial.println("################################################");
     Serial.println(" ");
-    Frame::start();
     Deauth::list();
     Channel::init(Config::channel);
     Minigotchi::info();
@@ -56,13 +55,16 @@ This is the code that controls the cycle that the minigotchi goes through. I rem
 ```cpp
 void loop() {
     minigotchi.cycle();
-    delay(5000);
+    delay(250);
 
     minigotchi.detect();
-    delay(5000);
+    delay(250);
+
+    minigotchi.advertise();
+    delay(250);
 
     minigotchi.deauth();
-    delay(5000);
+    delay(250);
 }
 ```
 
@@ -70,24 +72,16 @@ The `Minigotchi` class handles it as so:
 
 ```cpp
 void Minigotchi::cycle() {
-    Frame::stop();
     Channel::cycle();
-    Frame::start();
 }
 
 void Minigotchi::detect() {
-    Frame::stop();
     Pwnagotchi::detect();
-    Frame::start();
 }
 
 void Minigotchi::deauth() {
-    Frame::stop();
     Deauth::deauth();
-    Frame::start();
 }
-```
-
-We use `Frame::start()` and `Frame::stop()` to send Minigotchi advertisements/beacon frames to try to attract the attention of a Pwnagotchi. 
+``
 
 Ideally, we add our networks to the whitelist in the `boot` function so we don't need to keep setting it over and over. The only things that should exist in the `loop` function are the tasks to be done by the minigotchi over and over.
