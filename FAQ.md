@@ -15,7 +15,9 @@ It may be a couple of weeks at the most. Most of the time "testing" is spent wai
 
 ### Why the ESP8266, why not the ESP32?
 
-Do one thing and do it right. I don't want to spend too much on a development board, and the *LOLIN D1 Mini* is small and effective, not having to pull much power, all at a cheaper price. I don't want it to be too big, the *minigotchi* is called *mini* for a reason. There aren't a lot of projects out there for this board anyway, the ESP32 has a lot of different projects surrounding that board, which means this project won't be as relevant to anyone. Do we even need Bluetooth, when we have raw WiFi frames being sent to access points? I guess not right? 
+Do one thing and do it right. I don't want to spend too much on a development board, and the *LOLIN D1 Mini* is small and effective, not having to pull much power, all at a cheaper price. I don't want it to be too big, the *minigotchi* is called *mini* for a reason. There aren't a lot of projects out there for this board anyway, the ESP32 has a lot of different projects surrounding that board, which means this project won't be as relevant to anyone. Do we even need Bluetooth, when we have raw WiFi frames being sent to access points? I guess not right?
+
+However, we now have ESP32 support for the Minigotchi.
 
 ### If you're not using the ESP32, will there be support for one?
 
@@ -40,3 +42,7 @@ So far so good. Please let me know if there are any issues.
 ### Is this project dead?
 
 Kind of...? As much as I want to keep making changes, the ESP32 fork needs more attention as mostly everything is finalized. I will make patches to this repository, however. I will still make new releases.
+
+### Can you support `Screen_XYZ`
+
+I can. Most of the displays are added by the community, once word gets out that the display will be supported the display in question will sure be supported, as long it is compatible with an ESP8266/ESP32.
