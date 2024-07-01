@@ -41,7 +41,7 @@ So far so good. Please let me know if there are any issues.
 
 ### Is this project dead?
 
-Kind of...? As much as I want to keep making changes, the ESP32 fork needs more attention as mostly everything is finalized. I will make patches to this repository, however. I will still make new releases.
+Despite all of the positive things this project has given me, I will be taking a short break from it.
 
 ### Can you support `Screen_XYZ`
 
