@@ -14,7 +14,7 @@ void setup() {
 }
 ```
 
-The `Minigotchi` class handles the bootup(in the object `Minigotchi::boot()`)
+The `Minigotchi` class handles the bootup(in the object `Minigotchi::boot()`
 
 ```cpp
 void Minigotchi::boot() {
@@ -54,17 +54,17 @@ This is the code that controls the cycle that the minigotchi goes through. I rem
 
 ```cpp
 void loop() {
-    minigotchi.cycle();
-    delay(250);
+  minigotchi.cycle();
+  delay(Config::shortDelay);
 
-    minigotchi.detect();
-    delay(250);
+  minigotchi.detect();
+  delay(Config::shortDelay);
 
-    minigotchi.advertise();
-    delay(250);
+  minigotchi.advertise();
+  delay(Config::shortDelay);
 
-    minigotchi.deauth();
-    delay(250);
+  minigotchi.deauth();
+  delay(Config::shortDelay);
 }
 ```
 
@@ -72,19 +72,23 @@ The `Minigotchi` class handles it as so:
 
 ```cpp
 void Minigotchi::cycle() {
-    Channel::cycle();
+  Parasite::readData();
+  Channel::cycle();
 }
 
 void Minigotchi::detect() {
-    Pwnagotchi::detect();
+  Parasite::readData();
+  Pwnagotchi::detect();
 }
 
 void Minigotchi::deauth() {
-    Deauth::deauth();
+  Parasite::readData();
+  Deauth::deauth();
 }
 
 void Minigotchi::advertise() {
-    Frame::advertise();
+  Parasite::readData();
+  Frame::advertise();
 }
 ```
 
